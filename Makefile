@@ -1,10 +1,3 @@
-COMPOSE       := -f ./deployment/docker-compose.yml
-COMPOSE_BUILD := -f ./deployment/docker-compose.build.yml
-
-# Docker targets pull the published image by default; pass build=1 to build from source instead
-BUILD = $(if $(build),$(COMPOSE_BUILD))
-FETCH = $(if $(build),--build,--pull always)
-
 default: run
 
 run:
@@ -13,8 +6,13 @@ run:
 lint:
 	uv run ruff check . --fix
 
+# Docker
+# Targets pull the published image by default; pass build=1 to build from source instead
+COMPOSE = docker compose $(if $(build),-f ./docker-compose.yaml -f ./docker-compose.build.yaml)
+FETCH = $(if $(build),--build,--pull always)
+
 docker-up:
-	docker compose $(COMPOSE) $(BUILD) up -d $(FETCH)
+	$(COMPOSE) up -d $(FETCH)
 
 docker-down:
-	docker compose $(COMPOSE) down
+	docker compose down

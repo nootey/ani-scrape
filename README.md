@@ -12,11 +12,11 @@ A lightweight anime and manga release tracker that monitors AniList and sends Di
 
 ## Configuration
 
-You need to set up a config file `config.yaml` in project root.
-An `config.example.yaml` file is provided, all you need to do is input your Discord webhook, 
-everything else has reasonable defaults.
+You need a `.env` file in the project root. Local runs and Docker both read it.
+Copy `.env.example` to `.env`, then add your Discord webhook and AniList username.
+The other values have reasonable defaults.
 
-You can also enable notifications about errors, that may happen on scrapes, via the `notify_on_error` field in the config.
+To get a notification when a scrape fails, set `DISCORD_NOTIFY_ON_ERROR=true`.
 
 ### How to access Discords webhook URL
 
@@ -24,7 +24,7 @@ You can also enable notifications about errors, that may happen on scrapes, via 
 - The Webhook URL can be generated via settings:
   - `Server settings -> Integrations -> Webhooks -> New Webhook`
 - Select a channel and name the hook.
-- Once you get the URL, paste it in your: `config.yaml` under `webhook_url:`
+- Once you get the URL, paste it in your `.env` as `DISCORD_WEBHOOK_URL`
 
 ## Docker
 
