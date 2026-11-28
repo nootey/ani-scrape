@@ -1,11 +1,9 @@
-from pathlib import Path
-
-import yaml
 from pydantic import BaseModel, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class LoggingConfig(BaseModel):
-    level: str = "INFO"
+class AppConfig(BaseModel):
+    log_level: str = "INFO"
 
 
 class AnilistConfig(BaseModel):
@@ -39,25 +37,20 @@ class SchedulerConfig(BaseModel):
         return v
 
 
-class Config(BaseModel):
-    logging: LoggingConfig
+class Config(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_nested_delimiter="_",
+        env_nested_max_split=1,
+        extra="ignore",
+    )
+
+    app: AppConfig = AppConfig()
     anilist: AnilistConfig
-    database: DatabaseConfig
+    database: DatabaseConfig = DatabaseConfig()
     discord: DiscordConfig
-    scheduler: SchedulerConfig
-
-    @classmethod
-    def from_yaml(cls, path: str | Path = "config.yaml") -> "Config":
-        config_path = Path(path)
-
-        if not config_path.exists():
-            raise FileNotFoundError(f"Config file not found: {config_path}")
-
-        with open(config_path, "r", encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-
-        return cls(**data)
+    scheduler: SchedulerConfig = SchedulerConfig()
 
 
 # Load the configuration
-config = Config.from_yaml()
+config = Config()

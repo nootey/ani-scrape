@@ -190,7 +190,7 @@ async def main():
     )
     args = parser.parse_args()
 
-    log_level = getattr(logging, config.logging.level.upper(), logging.INFO)
+    log_level = getattr(logging, config.app.log_level.upper(), logging.INFO)
     logger = AppLogger(name="app", level=log_level).get_logger()
     logger.info("Starting ani-scrape")
 

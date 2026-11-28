@@ -1,0 +1,6 @@
+# Build overlay. docker-compose.yaml only pulls the published image; add this file to build from source instead.
+services:
+  aniscrape:
+    build:
+      context: .
+      dockerfile: ./build/Dockerfile

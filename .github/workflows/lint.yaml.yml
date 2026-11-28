@@ -3,7 +3,8 @@ name: "Lint"
 on:
   push:
     paths-ignore:
-      - 'deployment/**'
+      - 'build/**'
+      - 'docker-compose*.yaml'
       - '*.md'
       - 'storage/**'
       - 'logs/**'
@@ -12,7 +13,8 @@ on:
   workflow_dispatch:
   pull_request:
     paths-ignore:
-      - 'deployment/**'
+      - 'build/**'
+      - 'docker-compose*.yaml'
       - '*.md'
       - 'storage/**'
       - 'logs/**'
